@@ -139,7 +139,7 @@ body {
     cursor: pointer;
     z-index: 1;
     padding-bottom: 20px; /* Increase touch area */
-    animation: idleBounce 3s infinite ease-in-out;
+    animation: idleBounce 1s infinite ease-in-out;
 }
 
 .string.bounce {

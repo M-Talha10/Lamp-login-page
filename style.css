@@ -1,0 +1,363 @@
+/* --- RESET & BASE --- */
+body {
+    background-color: #c86a42;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Allow scrolling on mobile if content overflows, hidden on desktop */
+    overflow-x: hidden;
+    overflow-y: auto; 
+    color: white;
+    min-height: 100vh;
+    /* Prevent zoom on double tap for mobile */
+    touch-action: manipulation; 
+}
+
+/* --- LIGHT BEAM --- */
+.light-beam {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Desktop Beam Origin */
+    background: radial-gradient(circle at 30% 50%, rgba(255, 230, 180, 0.15) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+    z-index: 1;
+    position: fixed; /* Fixes background during scroll */
+}
+
+.light-beam.on {
+    opacity: 1;
+}
+
+/* --- LAYOUT WRAPPERS --- */
+.lamp-wrapper {
+    position: absolute;
+    z-index: 10;
+    transition: all 0.9s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Bouncy transition */
+}
+
+/* DESKTOP STATE: Center (Initial) */
+.lamp-wrapper.center {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* DESKTOP STATE: Left (Active) */
+.lamp-wrapper.left {
+    left: 20%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* --- LAMP PARTS --- */
+.lamp {
+    width: 200px;
+    position: relative;
+    /* Prevent highlighting lamp parts on touch */
+    -webkit-tap-highlight-color: transparent;
+}
+
+.shade {
+    width: 200px;
+    height: 150px;
+    background: linear-gradient(#8f8884, #6e6663);
+    border-radius: 80px 80px 30px 30px;
+    position: relative;
+    z-index: 2;
+    transition: box-shadow 0.3s ease;
+    animation: subtleTilt 4s infinite ease-in-out;
+}
+
+.shade.glow {
+    box-shadow: 0 0 80px 20px rgba(255, 230, 180, 0.6);
+    background: linear-gradient(#ffeaa3, #ffcf70);
+}
+
+/* FACE & EYES */
+.face {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.eye {
+    width: 14px;
+    height: 14px;
+    display: inline-block;
+    margin: 0 10px;
+    position: relative;
+}
+
+.eye span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #1a1a1a;
+    border-radius: 50%;
+    animation: blinkEyes 4s infinite;
+    transition: all 0.3s ease;
+}
+
+.eye.shy span {
+    animation: none;
+    transform: scaleY(0.1);
+    background: #555;
+}
+
+.eye.light span {
+    background: #faf1d5;
+    box-shadow: 0 0 15px #ffeaa3;
+}
+
+.mouth {
+    width: 35px;
+    height: 20px;
+    background: #1a1a1a;
+    border-radius: 0 0 20px 20px;
+    margin: 8px auto;
+    transition: 0.3s;
+}
+
+.face.shy-face .mouth {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+/* STRING */
+.string {
+    position: absolute;
+    top: 150px;
+    left: 70%;
+    transform: translateX(-50%);
+    cursor: pointer;
+    z-index: 1;
+    padding-bottom: 20px; /* Increase touch area */
+    animation: idleBounce 3s infinite ease-in-out;
+}
+
+.string.bounce {
+    animation: pullBounce 0.6s ease-out !important;
+}
+
+.string-line {
+    width: 4px;
+    height: 80px;
+    background: #eee;
+    margin: 0 auto;
+    border-radius: 2px;
+}
+
+.string-ball {
+    width: 18px;
+    height: 18px;
+    background: #eee;
+    margin: -2px auto 0;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* STAND & BASE */
+.stand {
+    width: 20px;
+    height: 160px;
+    background: linear-gradient(to right, #d8d9dc, #bbb);
+    margin: 0 auto;
+    position: relative;
+    top: -10px;
+    z-index: 0;
+}
+
+.base {
+    width: 140px;
+    height: 35px;
+    background: linear-gradient(to right, #e1e1e3, #ccc);
+    border-radius: 50px;
+    margin: -10px auto 0;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* --- LOGIN CONTENT --- */
+.content-box {
+    position: absolute;
+    right: 12%;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(30, 30, 40, 0.95);
+    width: 350px;
+    padding: 40px;
+    border-radius: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.6s ease 0.2s; /* slight delay for smooth sequence */
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    backdrop-filter: blur(5px);
+}
+
+.content-box.show {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(-50%) translateX(0);
+}
+
+.hidden { opacity: 0; pointer-events: none; }
+
+/* Form Elements */
+h2 { margin-top: 0; font-size: 1.8rem; text-align: center; margin-bottom: 20px;}
+label { font-size: 0.9rem; color: #bbb; display: block; margin-top: 15px; }
+input {
+    width: 100%;
+    padding: 12px 15px;
+    margin-top: 5px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background: #2a2b35;
+    color: white;
+    box-sizing: border-box;
+    outline: none;
+    transition: 0.3s;
+}
+input:focus { border-color: #c86a42; background: #333; }
+
+.form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+}
+
+.forgot-link { color: #888; font-size: 0.85rem; text-decoration: none; }
+.forgot-link:hover { color: white; }
+
+.login-btn {
+    padding: 10px 25px;
+    background: linear-gradient(45deg, #c86a42, #e08e6d);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.login-btn:active { transform: scale(0.95); }
+
+/* Shake Animation */
+.content-box.shake { animation: shake 0.5s; }
+
+/* --- ANIMATIONS --- */
+@keyframes blinkEyes {
+    0%, 96%, 100% { transform: scaleY(1); }
+    98% { transform: scaleY(0.1); }
+}
+@keyframes subtleTilt {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(2deg); }
+}
+@keyframes idleBounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(5px); }
+}
+@keyframes pullBounce {
+    0% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(30px); }
+    100% { transform: translateX(-50%) translateY(0); }
+}
+@keyframes shake {
+    0%, 100% { transform: translate(0, -50%); } 
+    25% { transform: translate(-5px, -50%); }
+    75% { transform: translate(5px, -50%); }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN (TABLETS & MOBILE)
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    /* --- 1. Adjust Background Beam --- */
+    .light-beam {
+        /* Move beam source to top-center for mobile */
+        background: radial-gradient(circle at 50% 10%, rgba(255, 230, 180, 0.2) 0%, transparent 70%);
+    }
+
+    /* --- 2. Lamp Positioning --- */
+    
+    /* INITIAL STATE: Center of screen */
+    .lamp-wrapper.center {
+        top: 40%; 
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.9);
+        transform-origin: top center; /* Ensure scaling doesn't push it down */
+    }
+
+    /* ACTIVE STATE: Move to TOP of screen */
+    .lamp-wrapper.left {
+        left: 50%;          
+        top: 20px;          /* Higher up to be safe */
+        transform: translateX(-50%) scale(0.7); /* Smaller scale (0.7) */
+        transform-origin: top center; /* CRITICAL: Scale upwards/center, not downwards */
+    }
+
+    /* --- 3. Content Box Positioning --- */
+    
+    .content-box {
+        width: 85%;
+        max-width: 400px;
+        right: auto; 
+        left: 50%;
+        /* Start position (hidden) */
+        top: 60%; 
+        transform: translateX(-50%); /* Removed translateY to prevent overlap */
+        padding: 30px;
+        margin-bottom: 50px; 
+    }
+
+    .content-box.show {
+        opacity: 1;
+        pointer-events: all;
+        /* FINAL POSITION: Fixed pixel value */
+        /* Lamp ends approx at 260px now, so 280px is safe */
+        top: 280px; 
+        transform: translateX(-50%); /* Only center horizontally */
+    }
+
+    /* Fix Shake Animation for centered mobile layout */
+    @keyframes shake {
+        0%, 100% { transform: translateX(-50%); }
+        25% { transform: translateX(-55%); }
+        75% { transform: translateX(-45%); }
+    }
+}
+
+/* --- 4. Extra Small Screens (Phones < 400px) --- */
+@media (max-width: 400px) {
+    .lamp-wrapper.left {
+        top: 10px; /* Stick to very top */
+        transform: translateX(-50%) scale(0.6); /* Even smaller */
+    }
+
+    .content-box.show {
+        top: 250px; /* Pull box up to match smaller lamp */
+        width: 90%;
+        padding: 20px;
+    }
+
+    h2 { font-size: 1.5rem; }
+}
+
+/* --- 5. Landscape Mode Fix (Short height) --- */
+@media (max-height: 600px) and (orientation: landscape) {
+    .lamp-wrapper.left {
+        top: 10px;
+        transform: translateX(-50%) scale(0.5);
+    }
+    .content-box.show {
+        top: 200px;
+    }
+}

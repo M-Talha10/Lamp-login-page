@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lamp Pull Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- The Light Beam (Background effect) -->
+    <div class="light-beam"></div>
+
+    <!-- Lamp Wrapper -->
+    <div id="lampWrapper" class="lamp-wrapper center">
+
+        <!-- Lamp -->
+        <div class="lamp">
+            <!-- Lampshade -->
+            <div class="shade">
+                <div class="face">
+                    <div class="eye left-eye"><span></span></div>
+                    <div class="eye right-eye"><span></span></div>
+                    <div class="mouth"></div>
+                </div>
+            </div>
+
+            <!-- Pull String -->
+            <div id="pullString" class="string">
+                <div class="string-line"></div>
+                <div class="string-ball"></div>
+            </div>
+
+            <!-- Stand -->
+            <div class="stand"></div>
+
+            <!-- Base -->
+            <div class="base"></div>
+        </div>
+    </div>
+
+    <!-- Login Content -->
+    <div id="contentBox" class="content-box hidden">
+        <h2>Welcome Back</h2>
+    
+        <label>Username</label>
+        <input type="text" placeholder="Enter your username">
+
+        <label>Password</label>
+        <!-- Added class for JS targeting -->
+        <input id="passwordInput" type="password" placeholder="Enter your password">
+
+        <div class="form-footer">
+            <span><a href="#" class="forgot-link">Forgot Password?</a></span>
+            <span><button class="login-btn">Login</button></span>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+
+</body>
+</html>
